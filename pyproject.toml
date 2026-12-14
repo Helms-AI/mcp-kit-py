@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helms-mcp-kit"
+version = "0.1.0"
+description = "Strict, zero-dependency Python runtime for the Helms AI MCP Kit unified MCP / CLI -> API contract."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Ryan Helms" }
+]
+keywords = ["mcp", "cli", "json-rpc", "helms-ai", "agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Helms-AI/mcp-kit"
+Documentation = "https://github.com/Helms-AI/mcp-kit"
+Repository = "https://github.com/Helms-AI/mcp-kit-py"
+Issues = "https://github.com/Helms-AI/mcp-kit-py/issues"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0.0"]
+pydantic = ["pydantic>=2.0.0"]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "mypy>=1.10.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcp_kit_py = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["src/mcp_kit_py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+fail_under = 80
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+warn_unreachable = true
+disallow_any_explicit = true
+disallow_any_generics = true
+no_implicit_reexport = true
+files = ["src/mcp_kit_py"]
